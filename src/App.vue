@@ -85,6 +85,16 @@ const tracks = reactive([
   { id: 4, title: 'Sumpah', artist: 'Naim Daniel', category: 'Pop', color: 'linear-gradient(145deg,#e45bdb,#5225ba)', art: 'ND', videoId: '1Us6UaLARPY' },
   { id: 5, title: 'Bayang', artist: 'Khai Bahar', category: 'Ballad', color: 'linear-gradient(145deg,#69c486,#184d46)', art: 'KB', videoId: '-O0LBmOTuRA' },
   { id: 6, title: 'Yellow', artist: 'Coldplay', category: 'International', color: 'linear-gradient(145deg,#e6b649,#6f5927)', art: 'CP', videoId: 'yKNxeF4KMsY' },
+  { id: 7, title: 'Situasi', artist: 'Bunkface', category: 'Indie', color: 'linear-gradient(145deg,#e35d5b,#713561)', art: 'BF', videoId: 'oxC0fxCrygg' },
+  { id: 8, title: 'Gemuruh', artist: 'Faizal Tahir', category: 'Pop', color: 'linear-gradient(145deg,#f39b3d,#b73546)', art: 'FT', videoId: 'rsK9lj69SRQ' },
+  { id: 9, title: 'Pokok', artist: 'Meet Uncle Hussain ft. Hazama', category: 'Indie', color: 'linear-gradient(145deg,#78b96b,#285c56)', art: 'MU', videoId: 'uIqwZQ8Fnrk' },
+  { id: 10, title: 'Sampai Ke Hari Tua', artist: 'Aizat Amdan', category: 'Ballad', color: 'linear-gradient(145deg,#bd7ed6,#51428c)', art: 'AA', videoId: 'QcYd_RDao94' },
+  { id: 11, title: 'Oh Malaysiaku', artist: 'Masya Masyitah', category: 'Pop', color: 'linear-gradient(145deg,#ed626c,#3356a5)', art: 'MM', videoId: 'oXonU1u0fMI' },
+  { id: 12, title: 'Photograph', artist: 'Ed Sheeran', category: 'International', color: 'linear-gradient(145deg,#7ca5bd,#374f68)', art: 'ES', videoId: 'nSDgHBxUbVQ' },
+  { id: 13, title: 'Easy On Me', artist: 'Adele', category: 'International', color: 'linear-gradient(145deg,#8e776c,#342b32)', art: 'AD', videoId: 'U3ASj1L6_sY' },
+  { id: 14, title: 'Just The Way You Are', artist: 'Bruno Mars', category: 'International', color: 'linear-gradient(145deg,#e7a660,#743e32)', art: 'BM', videoId: 'LjhCEhWiKXk' },
+  { id: 15, title: 'Counting Stars', artist: 'OneRepublic', category: 'International', color: 'linear-gradient(145deg,#647f9e,#202c47)', art: 'OR', videoId: 'hT_nvWreIhg' },
+  { id: 16, title: 'Let Her Go', artist: 'Passenger', category: 'International', color: 'linear-gradient(145deg,#d29265,#584138)', art: 'PA', videoId: 'RBumgq5yVrA' },
 ].map(track => ({ ...track, thumbnail: `https://i.ytimg.com/vi/${track.videoId}/hqdefault.jpg`, youtubeUrl: `https://www.youtube.com/watch?v=${track.videoId}` })))
 
 const categories = ['All', 'Pop', 'Chill', 'Indie', 'Ballad', 'International']
