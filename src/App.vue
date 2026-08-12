@@ -57,13 +57,13 @@
       </form>
     </div>
 
-    <aside class="video-dock" :class="{ visible: videoVisible && (playerReady || playerStatus === 'loading') }" aria-label="YouTube video player">
-      <div class="video-dock-head"><span><i></i> {{ playerStatusText }}</span><div><a :href="currentTrack.youtubeUrl" target="_blank" rel="noreferrer">YouTube ↗</a><button @click="closeVideo" aria-label="Close video">×</button></div></div>
+    <aside class="video-dock" :class="{ visible: videoVisible && (playerReady || playerStatus === 'loading'), compact: videoMinimized }" aria-label="YouTube video player">
+      <div class="video-dock-head"><span><i></i> {{ playerStatusText }}</span><div><a :href="currentTrack.youtubeUrl" target="_blank" rel="noreferrer">YouTube ↗</a><button class="minimize-video" @click="toggleVideoSize" :aria-label="videoMinimized ? 'Expand video' : 'Minimize video'" :title="videoMinimized ? 'Expand video' : 'Minimize video'">{{ videoMinimized ? '↗' : '−' }}</button></div></div>
       <div id="youtube-player"></div>
       <div v-if="playerError" class="player-error"><b>Video tak dapat dimainkan</b><span>{{ playerError }}</span><button @click="nextTrack">Main lagu seterusnya</button></div>
     </aside>
 
-    <PlayerBar :track="currentTrack" :is-playing="isPlaying" :progress="progress" :duration="duration" :volume="volume" :is-liked="isCurrentLiked" :video-visible="videoVisible" @toggle="togglePlay" @seek="seek" @previous="previousTrack" @next="nextTrack" @volume="setVolume" @like="toggleLike(currentTrack)" @show-video="videoVisible = true" />
+    <PlayerBar :track="currentTrack" :is-playing="isPlaying" :progress="progress" :duration="duration" :volume="volume" :is-liked="isCurrentLiked" :video-visible="videoVisible" @toggle="togglePlay" @seek="seek" @previous="previousTrack" @next="nextTrack" @volume="setVolume" @like="toggleLike(currentTrack)" @show-video="restoreVideo" />
     <BottomNav :active="activeView" @navigate="navigate" />
   </div>
 </template>
@@ -112,7 +112,8 @@ const theme = ref('dark')
 const playerReady = ref(false)
 const playerStatus = ref('loading')
 const playerError = ref('')
-const videoVisible = ref(true)
+const videoVisible = ref(false)
+const videoMinimized = ref(false)
 const showAddSong = ref(false)
 const previewVideoId = ref('')
 const formError = ref('')
@@ -145,6 +146,7 @@ const viewMeta = computed(() => ({
 function playTrack(track) {
   if (!track) return
   videoVisible.value = true
+  videoMinimized.value = false
   currentIndex.value = tracks.findIndex(item => item.id === track.id)
   progress.value = 0
   playerError.value = ''
@@ -158,7 +160,8 @@ function togglePlay() {
   if (isPlaying.value) youtubePlayer.pauseVideo()
   else { videoVisible.value = true; youtubePlayer.playVideo() }
 }
-function closeVideo() { youtubePlayer?.stopVideo(); isPlaying.value = false; progress.value = 0; videoVisible.value = false; playerStatus.value = 'ready' }
+function toggleVideoSize() { videoMinimized.value = !videoMinimized.value }
+function restoreVideo() { videoVisible.value = true; videoMinimized.value = false }
 function seek(value) { youtubePlayer?.seekTo(Number(value), true); progress.value = Number(value) }
 function setVolume(value) { volume.value = Number(value); youtubePlayer?.setVolume(volume.value * 100) }
 function previousTrack() { playTrack(tracks[(currentIndex.value - 1 + tracks.length) % tracks.length]) }

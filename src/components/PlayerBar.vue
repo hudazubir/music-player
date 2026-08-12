@@ -13,7 +13,7 @@
       </div>
       <div class="timeline"><span>{{ formatTime(progress) }}</span><input type="range" min="0" :max="duration || 100" :value="progress" @input="$emit('seek', $event.target.value)" aria-label="Song progress"><span>{{ formatTime(duration) }}</span></div>
     </div>
-    <div class="volume"><button v-if="!videoVisible" class="show-video" @click="$emit('show-video')" aria-label="Show video">▣ Video</button><span>◖))</span><input type="range" min="0" max="1" step="0.01" :value="volume" @input="$emit('volume', $event.target.value)" aria-label="Volume"></div>
+    <div class="volume"><button v-if="!videoVisible" class="show-video" @click="$emit('show-video')" aria-label="Show video">▣ Show video</button><span>◖))</span><input type="range" min="0" max="1" step="0.01" :value="volume" @input="$emit('volume', $event.target.value)" aria-label="Volume"></div>
   </footer>
 </template>
 <script setup>
