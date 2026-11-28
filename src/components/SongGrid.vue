@@ -5,6 +5,7 @@
         <img :src="track.thumbnail" :alt="`${track.title} official video thumbnail`" loading="lazy">
         <span class="cover-monogram">{{ track.art }}</span>
         <span class="cover-ring"></span>
+        <span v-if="currentTrack?.id === track.id && isPlaying" class="eq"><i></i><i></i><i></i><i></i></span>
         <span class="play-fab">{{ currentTrack?.id === track.id && isPlaying ? 'Ⅱ' : '▶' }}</span>
       </button>
       <div class="song-meta">
