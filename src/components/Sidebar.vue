@@ -21,7 +21,6 @@
         <i v-if="list.hasCurrent && isPlaying" class="lib-playing" aria-label="Sedang dimainkan">♫</i>
       </button>
     </div>
-    <div class="sidebar-foot"><span class="status-dot"></span> Disimpan dalam peranti ini<small>Lagu dimainkan melalui YouTube</small></div>
   </aside>
 </template>
 <script setup>

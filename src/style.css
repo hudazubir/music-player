@@ -304,3 +304,8 @@ html,body,#app,.app-shell{font-family:'Figtree','DM Sans',sans-serif}
 .paste-actions,.find-card .ghost-btn{width:100%}
 .find-card .ghost-btn{max-width:none;justify-content:center}
 }
+
+/* Page background + scrollbar follow the theme; stop panel margin collapsing */
+.app-shell{display:flow-root}
+html{color-scheme:dark}
+html[data-theme=light],html[data-theme=light] body{background:#e9ece9;color-scheme:light}

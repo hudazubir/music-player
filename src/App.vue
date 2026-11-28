@@ -409,11 +409,12 @@ watch(pastedVideoId, async id => {
   const info = await fetchVideoInfo(id)
   if (seq === linkSeq) { linkInfo.value = info; linkLoading.value = false }
 })
-watch(theme, value => localStorage.setItem('rhythmo-theme', value))
+watch(theme, value => { localStorage.setItem('rhythmo-theme', value); document.documentElement.dataset.theme = value })
 watch(likedSongs, value => localStorage.setItem('rhythmo-likes', JSON.stringify(value.map(track => track.id))), { deep: true })
 onMounted(() => {
   try { userName.value = localStorage.getItem('rhythmo-name') || '' } catch {}
   theme.value = localStorage.getItem('rhythmo-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+  document.documentElement.dataset.theme = theme.value
   try {
     const savedCustom = JSON.parse(localStorage.getItem('rhythmo-custom-tracks') || '[]')
     if (Array.isArray(savedCustom)) tracks.push(...savedCustom.filter(track => track?.videoId && track?.title))
