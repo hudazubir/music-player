@@ -1,5 +1,5 @@
 <template>
-  <header class="topbar">
+  <header class="topbar" :class="{ scrolled }">
     <div class="mobile-brand"><span>R</span> Rhythmo</div>
     <label class="search-box">
       <span>⌕</span>
@@ -17,12 +17,12 @@
           <span><b>{{ userName || 'Tetamu' }}</b><small>{{ userName ? 'Profil tempatan' : 'Klik untuk set nama' }}</small></span>
         </button>
         <div v-if="menuOpen" class="profile-menu" @keydown.esc="menuOpen = false">
-          <form @submit.prevent="saveName">
-            <label for="profile-name">Nama paparan</label>
-            <div class="name-row"><input id="profile-name" ref="nameInput" v-model.trim="draftName" maxlength="24" placeholder="Nama kamu"><button type="submit">Simpan</button></div>
+          <form v-if="editing" class="name-edit" @submit.prevent="saveName">
+            <input ref="nameInput" v-model.trim="draftName" maxlength="24" placeholder="Nama kamu" aria-label="Nama paparan" @keydown.esc.stop="editing = false">
+            <button type="submit" aria-label="Simpan nama">✓</button>
           </form>
-          <p class="menu-note">Tiada login: nama, lagu dan playlist disimpan dalam browser ini sahaja.</p>
-          <button class="menu-item danger" @click="run('clear-data')">⌫ Padam semua data</button>
+          <button v-else class="menu-item" @click="startEdit"><span>✎</span>{{ userName ? 'Tukar nama' : 'Set nama' }}</button>
+          <button class="menu-item" @click="run('clear-history')"><span>↺</span>Padam sejarah</button>
         </div>
       </div>
     </div>
@@ -31,7 +31,7 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 const props = defineProps({ modelValue: String, theme: String, userName: String })
-const emit = defineEmits(['update:modelValue', 'toggle-theme', 'add-song', 'rename', 'clear-data'])
+const emit = defineEmits(['update:modelValue', 'toggle-theme', 'add-song', 'rename', 'clear-history'])
 const menuOpen = ref(false)
 const draftName = ref('')
 const nameInput = ref(null)
@@ -40,13 +40,15 @@ const initials = computed(() => {
   if (!parts.length) return '👤'
   return (parts.length > 1 ? parts[0][0] + parts[1][0] : parts[0].slice(0, 2)).toUpperCase()
 })
-async function toggleMenu() {
-  menuOpen.value = !menuOpen.value
-  if (menuOpen.value) { draftName.value = props.userName || ''; await nextTick(); nameInput.value?.focus() }
-}
-function saveName() { emit('rename', draftName.value); menuOpen.value = false }
+const editing = ref(false)
+function toggleMenu() { menuOpen.value = !menuOpen.value; editing.value = false }
+async function startEdit() { draftName.value = props.userName || ''; editing.value = true; await nextTick(); nameInput.value?.focus() }
+function saveName() { emit('rename', draftName.value); editing.value = false; menuOpen.value = false }
 function run(action) { menuOpen.value = false; emit(action) }
-function onDocClick(e) { if (menuOpen.value && !e.target.closest?.('.profile-wrap')) menuOpen.value = false }
-onMounted(() => document.addEventListener('click', onDocClick))
-onUnmounted(() => document.removeEventListener('click', onDocClick))
+// composedPath() is captured when the click starts, so it still works if the clicked button was replaced (e.g. "Tukar nama" → input).
+function onDocClick(e) { if (menuOpen.value && !e.composedPath().some(el => el.classList?.contains('profile-wrap'))) menuOpen.value = false }
+const scrolled = ref(false)
+function onScroll() { scrolled.value = window.scrollY > 8 }
+onMounted(() => { document.addEventListener('click', onDocClick); window.addEventListener('scroll', onScroll, { passive: true }); onScroll() })
+onUnmounted(() => { document.removeEventListener('click', onDocClick); window.removeEventListener('scroll', onScroll) })
 </script>

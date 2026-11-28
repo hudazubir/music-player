@@ -3,7 +3,7 @@
     <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
     <Sidebar :liked-count="likedSongs.length" :recent-count="recentIds.length" :active="activeView" :playlists="playlists" :is-playing="isPlaying" @navigate="navigate" @add-song="openAddSong" />
     <main class="main-content">
-      <TopBar v-model="searchQuery" :theme="theme" :user-name="userName" @toggle-theme="toggleTheme" @add-song="openAddSong" @rename="setUserName" @clear-data="clearAllData" />
+      <TopBar v-model="searchQuery" :theme="theme" :user-name="userName" @toggle-theme="toggleTheme" @add-song="openAddSong" @rename="setUserName" @clear-history="clearHistory" />
       <template v-if="activeView === 'home'">
       <YoutubeResults v-if="isSearching" class="content-section" v-bind="ytProps" @play-link="playLink" @add-link="addLink" @import-link="importLink" />
       <section v-else class="hero">
@@ -305,10 +305,13 @@ function setUserName(name) {
   userName.value = (name || '').slice(0, 24)
   try { userName.value ? localStorage.setItem('rhythmo-name', userName.value) : localStorage.removeItem('rhythmo-name') } catch {}
 }
-function clearAllData() {
-  if (!window.confirm('Padam semua lagu yang ditambah, liked songs, sejarah dan nama dalam browser ini?')) return
-  try { Object.keys(localStorage).filter(k => k.startsWith('rhythmo-')).forEach(k => localStorage.removeItem(k)) } catch {}
-  window.location.reload()
+function clearHistory() {
+  if (!recentIds.value.length) return window.alert('Sejarah sudah kosong.')
+  if (!window.confirm('Padam senarai Recently played? Lagu dalam library dan Liked songs tidak terjejas.')) return
+  recentIds.value = []
+  try { localStorage.removeItem('rhythmo-recent') } catch {}
+  saveExternalTracks()
+  if (activeView.value === 'recent') window.scrollTo({ top: 0 })
 }
 function toggleTheme() { theme.value = theme.value === 'dark' ? 'light' : 'dark' }
 function navigate(view) { activeView.value = view; searchQuery.value = ''; activeCategory.value = 'All'; window.scrollTo({ top:0, behavior:'smooth' }) }

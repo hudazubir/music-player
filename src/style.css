@@ -309,3 +309,18 @@ html,body,#app,.app-shell{font-family:'Figtree','DM Sans',sans-serif}
 .app-shell{display:flow-root}
 html{color-scheme:dark}
 html[data-theme=light],html[data-theme=light] body{background:#e9ece9;color-scheme:light}
+/* Top bar: transparent over the hero, solid once the page scrolls */
+.topbar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .25s,box-shadow .25s}
+.topbar.scrolled{background:var(--panel);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@media(min-width:901px){.app-shell:before{content:'';position:fixed;z-index:14;left:256px;right:0;top:0;height:8px;background:var(--bg)}}
+@media(min-width:901px) and (max-width:1100px){.app-shell:before{left:236px}}
+@media(min-width:901px){.topbar{top:8px}}
+html,body{overscroll-behavior:none}
+/* Simple profile menu */
+.profile-menu{width:220px;padding:4px;border-radius:6px;border:0;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.app-shell[data-theme=light] .profile-menu{background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.menu-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:3px;font-size:14px;font-weight:500}
+.menu-item span{width:16px;text-align:center;color:var(--muted)}
+.name-edit{display:flex;align-items:center;gap:4px;padding:4px}
+.name-edit input{flex:1;min-width:0;height:36px;border-radius:4px;border:1px solid var(--text);background:transparent;color:var(--text);padding:0 10px;font-size:14px;outline:0}
+.name-edit button{width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#000;font-weight:800;cursor:pointer}
